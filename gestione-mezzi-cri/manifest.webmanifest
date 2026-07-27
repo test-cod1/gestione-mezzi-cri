@@ -1,0 +1,17 @@
+{
+  "name": "Gestione Mezzi CRI",
+  "short_name": "Mezzi CRI",
+  "description": "Gestione della flotta mezzi della Croce Rossa Italiana: schede, revisioni, manutenzioni e analisi costi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#e30613",
+  "lang": "it",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "gestione-mezzi-cri",
+  "version": "1.0.0",
+  "description": "PWA per la gestione della flotta mezzi della Croce Rossa Italiana",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "import-seed": "node supabase/import-seed.mjs"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}
