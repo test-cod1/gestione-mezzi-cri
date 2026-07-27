@@ -28,12 +28,19 @@ create trigger on_auth_user_created
   for each row execute procedure public.handle_new_user();
 
 -- helper: l'utente corrente può scrivere? (admin o operatore)
+-- SECURITY DEFINER: legge profili SENZA passare dalla RLS -> evita ricorsione
 create or replace function public.puo_scrivere()
-returns boolean language sql stable as $$
+returns boolean language sql stable security definer set search_path = public as $$
   select exists (
     select 1 from public.profili
     where id = auth.uid() and ruolo in ('admin','operatore')
   );
+$$;
+
+-- helper: l'utente corrente è admin? (usato dalle policy senza ricorsione)
+create or replace function public.e_admin()
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.profili where id = auth.uid() and ruolo = 'admin');
 $$;
 
 -- ---------- MEZZI ----------
@@ -111,10 +118,10 @@ alter table public.mezzi         enable row level security;
 alter table public.manutenzioni  enable row level security;
 alter table public.letture_km    enable row level security;
 
--- profili: ognuno vede il proprio; admin vede tutti
+-- profili: ognuno vede il proprio; admin vede tutti (via funzione, niente ricorsione)
 drop policy if exists prof_self on public.profili;
 create policy prof_self on public.profili for select using (
-  id = auth.uid() or exists (select 1 from public.profili p where p.id = auth.uid() and p.ruolo = 'admin')
+  id = auth.uid() or public.e_admin()
 );
 drop policy if exists prof_update_self on public.profili;
 create policy prof_update_self on public.profili for update using (id = auth.uid());

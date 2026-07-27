@@ -14,11 +14,11 @@
 // ============================================================
 
 export const CONFIG = {
-  MODE: 'local',
+  MODE: 'supabase',
 
   supabase: {
-    url: 'INCOLLA_QUI_LA_URL_SUPABASE',
-    anonKey: 'INCOLLA_QUI_LA_CHIAVE_ANON',
+    url: 'https://bnhehlcpqramrnprghhy.supabase.co',
+    anonKey: 'sb_publishable_mJSXFl6WsljqgBFWKxiVnw_feT5117K',
   },
 
   // Endpoint della Cloudflare Pages Function che legge le fatture con l'AI.
