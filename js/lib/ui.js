@@ -28,6 +28,27 @@ export function fmtKm(n) {
 }
 export function todayISO() { return new Date().toISOString().slice(0, 10); }
 
+// ---------- Selettiva CRI ----------
+// Nel DB si salva solo il numero del mezzo (es. "06"): qui viene anteposto
+// il prefisso del comitato definito in config -> "10-06".
+// Ritorna null se il mezzo non ha selettiva.
+export function fmtSelettiva(v) {
+  if (v === null || v === undefined || String(v).trim() === '') return null;
+  const s = String(v).trim();
+  const { prefisso: pre, separatore: sep } = CONFIG.selettiva;
+  if (!pre) return s;
+  if (!/^\d+$/.test(s)) return s;              // sigle non numeriche restano invariate
+  if (s.startsWith(pre + sep)) return s;       // già formattata
+  return pre + sep + s;
+}
+
+// Badge rosso della selettiva. size: '' | 'big' | 'sm'
+export function badgeSelettiva(mezzo, size = '') {
+  const v = fmtSelettiva(mezzo.selettiva_cri);
+  if (!v) return '';
+  return `<span class="sel-badge ${size}"><span class="lbl">Sel</span>${esc(v)}</span>`;
+}
+
 // ---------- Stato revisione ----------
 // ritorna { level:'ok'|'warn'|'danger'|'scaduta'|'none', giorni, label }
 export function statoRevisione(mezzo) {

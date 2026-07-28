@@ -1,6 +1,6 @@
 import { mezzi as mezziStore, letture as lettureStore } from '../data/store.js';
 import { CAMPI_MEZZO } from '../data/fields.js';
-import { el, esc, clear, fmtDate, fmtKm, toast, openModal, confirmDialog, statoRevisione, chipRevisione, todayISO } from '../lib/ui.js';
+import { el, esc, clear, fmtDate, fmtKm, toast, openModal, confirmDialog, statoRevisione, chipRevisione, todayISO, fmtSelettiva, badgeSelettiva } from '../lib/ui.js';
 import { renderManutTab } from './manutenzioni.js';
 
 // ============ LISTA ============
@@ -55,13 +55,10 @@ function mezzoCard(m, ctx) {
   const card = el(`<div class="mezzo-card">
     <div class="mc-top">
       <div>
-        <div class="plate-row">
-          <span class="plate">${esc(m.identificativo || '—')}</span>
-          ${m.selettiva_cri ? `<span class="plate-sel"><span class="lbl">Sel.</span>${esc(m.selettiva_cri)}</span>` : ''}
-        </div>
+        <div class="plate-row"><span class="plate">${esc(m.identificativo || '—')}</span></div>
         <div class="sub">${esc([m.marca, m.modello].filter(Boolean).join(' ')) || '—'}</div>
       </div>
-      ${m.uso ? `<span class="chip red">${esc(m.uso)}</span>` : ''}
+      ${badgeSelettiva(m)}
     </div>
     <div class="mc-body">
       ${m.tipo_mezzo ? `<span class="chip">${esc(m.tipo_mezzo)}</span>` : ''}
@@ -85,7 +82,7 @@ export async function renderMezzoDetail(view, id, ctx) {
       <div>
         <div class="big-plate-row">
           <div class="big-plate">${esc(m.identificativo || '—')}</div>
-          ${m.selettiva_cri ? `<div class="big-plate-sel"><span class="lbl">Selettiva</span>${esc(m.selettiva_cri)}</div>` : ''}
+          ${badgeSelettiva(m, 'big')}
         </div>
         <div class="muted">${esc([m.marca, m.modello].filter(Boolean).join(' '))} ${m.tipo_mezzo ? '· ' + esc(m.tipo_mezzo) : ''}</div>
         <div style="margin-top:8px">${chipRevisione(m)} ${m.stato ? `<span class="chip">${esc(m.stato)}</span>` : ''}</div>
@@ -132,6 +129,7 @@ function schedaInfo(m) {
     const cells = grp.fields.map(f => {
       let v = m[f.key];
       if (f.type === 'date') v = fmtDate(v);
+      else if (f.key === 'selettiva_cri') v = fmtSelettiva(v);
       const empty = v === null || v === undefined || v === '';
       return `<div class="cell"><div class="k">${esc(f.label)}</div><div class="v ${empty ? 'empty' : ''}">${empty ? '—' : esc(v)}</div></div>`;
     }).join('');
@@ -191,7 +189,7 @@ export function mezzoForm(m, ctx, onSaved, opts = {}) {
       if (f.type === 'select') input = `<select name="${f.key}"><option value=""></option>${f.options.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
       else if (f.type === 'textarea') input = `<textarea name="${f.key}" rows="3">${esc(val)}</textarea>`;
       else input = `<input type="${f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'}" name="${f.key}" value="${esc(val)}">`;
-      const field = el(`<div class="field" ${f.full ? 'style="grid-column:1/-1"' : ''}><label>${esc(f.label)}${f.required ? ' *' : ''}</label>${input}</div>`);
+      const field = el(`<div class="field" ${f.full ? 'style="grid-column:1/-1"' : ''}><label>${esc(f.label)}${f.required ? ' *' : ''}</label>${input}${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ''}</div>`);
       row.appendChild(field);
     }
     body.appendChild(row);

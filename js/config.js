@@ -25,6 +25,14 @@ export const CONFIG = {
   // In locale usa un mock (vedi js/lib/ai.js). In produzione punta a /api/parse-invoice
   aiEndpoint: '/api/parse-invoice',
 
+  // Selettiva CRI: nel registro il codice è diviso in parti (es. 16 | 10 | 06).
+  // Nel database salviamo solo il numero del mezzo (06) e qui definiamo il
+  // prefisso del comitato, uguale per tutti i mezzi -> visualizzato "10-06".
+  selettiva: {
+    prefisso: '10',
+    separatore: '-',
+  },
+
   // Alert scadenza revisione
   alert: {
     giorniAvvisoGiallo: 60, // entro X giorni -> avviso giallo

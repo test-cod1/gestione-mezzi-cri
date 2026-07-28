@@ -4,7 +4,7 @@
 export const CAMPI_MEZZO = [
   { group: 'Identificazione', fields: [
     { key: 'identificativo', label: 'Identificativo / Targa', type: 'text', required: true },
-    { key: 'selettiva_cri', label: 'Selettiva CRI', type: 'text' },
+    { key: 'selettiva_cri', label: 'Selettiva CRI', type: 'text', hint: 'Solo il n° del mezzo: il prefisso del comitato è automatico. Es. 06 → 10-06' },
     { key: 'uso', label: 'Uso / Sigla radio', type: 'text' },
     { key: 'parco', label: 'Parco auto (sede)', type: 'text' },
   ]},

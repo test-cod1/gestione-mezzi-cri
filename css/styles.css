@@ -101,15 +101,21 @@ select{cursor:pointer}
 
 /* ---------- Detail ---------- */
 .detail-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.big-plate-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big-plate-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .detail-head .big-plate{font-size:30px;font-weight:800;letter-spacing:.02em}
-.big-plate-sel{font-size:30px;font-weight:800;letter-spacing:.02em;color:var(--cri-red-dark)}
-.big-plate-sel .lbl{font-size:15px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+
+/* ---------- Badge selettiva CRI ---------- */
+.sel-badge{display:inline-flex;align-items:baseline;gap:6px;background:var(--cri-red);color:#fff;
+  font-weight:800;font-size:18px;letter-spacing:.03em;padding:5px 12px;border-radius:9px;
+  line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sel-badge .lbl{font-size:10px;font-weight:700;opacity:.8;text-transform:uppercase;letter-spacing:.08em}
+.sel-badge.big{font-size:27px;padding:7px 16px;border-radius:12px}
+.sel-badge.big .lbl{font-size:12px}
+.sel-badge.sm{font-size:13.5px;padding:2px 9px;border-radius:7px;gap:5px}
+.sel-badge.sm .lbl{font-size:9px}
 
 /* ---------- Plate + selettiva (mezzo card) ---------- */
-.plate-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.plate-sel{font-size:17px;font-weight:800;letter-spacing:.02em;color:var(--cri-red-dark)}
-.plate-sel .lbl{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.03em;margin-right:3px}
+.plate-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
 .tabs button{border:none;background:none;padding:11px 15px;font-size:14.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
 .tabs button.active{color:var(--cri-red-dark);border-color:var(--cri-red)}
