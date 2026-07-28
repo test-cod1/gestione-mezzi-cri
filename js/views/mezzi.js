@@ -5,10 +5,10 @@ import { renderManutTab } from './manutenzioni.js';
 
 // ============ LISTA ============
 export async function renderMezziList(view, ctx) {
-  const tutti = await mezziStore.list();
+  const tutti = (await mezziStore.list()).filter(m => m.attivo !== false);
 
   view.appendChild(el(`<div class="page-head">
-    <div><h1>Mezzi</h1><p>${tutti.filter(m=>m.attivo!==false).length} attivi · ${tutti.filter(m=>m.attivo===false).length} dismessi</p></div>
+    <div><h1>Mezzi</h1><p>${tutti.length} mezzi attivi · <a href="#/dismessi">vedi demoliti/trasferiti →</a></p></div>
     <button class="btn primary" data-new>+ Nuovo mezzo</button>
   </div>`));
 
@@ -17,9 +17,7 @@ export async function renderMezziList(view, ctx) {
     <div class="search"><input type="text" id="q" placeholder="Cerca per targa, marca, modello, tipo…"></div>
     <select id="fParco"><option value="">Tutte le sedi</option>${parchi.map(p => `<option>${esc(p)}</option>`).join('')}</select>
     <select id="fStato">
-      <option value="attivi">Solo attivi</option>
-      <option value="tutti">Tutti</option>
-      <option value="dismessi">Solo dismessi</option>
+      <option value="attivi">Tutti i mezzi</option>
       <option value="revisione">Revisione critica</option>
     </select>
   </div>`);
@@ -33,9 +31,7 @@ export async function renderMezziList(view, ctx) {
     const fParco = toolbar.querySelector('#fParco').value;
     const fStato = toolbar.querySelector('#fStato').value;
     let list = tutti.slice();
-    if (fStato === 'attivi') list = list.filter(m => m.attivo !== false);
-    else if (fStato === 'dismessi') list = list.filter(m => m.attivo === false);
-    else if (fStato === 'revisione') list = list.filter(m => ['danger', 'scaduta'].includes(statoRevisione(m).level));
+    if (fStato === 'revisione') list = list.filter(m => ['danger', 'scaduta'].includes(statoRevisione(m).level));
     if (fParco) list = list.filter(m => m.parco === fParco);
     if (q) list = list.filter(m => [m.identificativo, m.marca, m.modello, m.tipo_mezzo, m.allestimento, m.uso, m.selettiva_cri]
       .some(v => (v || '').toString().toLowerCase().includes(q)));
@@ -56,19 +52,18 @@ export async function renderMezziList(view, ctx) {
 function mezzoCard(m, ctx) {
   const r = statoRevisione(m);
   const dot = { ok: 'ok', warn: 'warn', danger: 'danger', scaduta: 'danger', none: 'muted' }[r.level];
-  const dismesso = m.attivo === false;
   const card = el(`<div class="mezzo-card">
     <div class="mc-top">
       <div><div class="plate">${esc(m.identificativo || '—')}</div>
         <div class="sub">${esc([m.marca, m.modello].filter(Boolean).join(' ')) || '—'}</div></div>
-      ${dismesso ? '<span class="chip">Dismesso</span>' : `<span class="chip red">${esc(m.selettiva_cri || m.uso || '')}</span>`}
+      <span class="chip red">${esc(m.selettiva_cri || m.uso || '')}</span>
     </div>
     <div class="mc-body">
       ${m.tipo_mezzo ? `<span class="chip">${esc(m.tipo_mezzo)}</span>` : ''}
       ${m.parco ? `<span class="chip">📍 ${esc(m.parco)}</span>` : ''}
       ${m.alimentazione ? `<span class="chip">${esc(m.alimentazione)}</span>` : ''}
     </div>
-    ${dismesso ? '' : `<div class="mc-rev"><span class="dot ${dot}"></span> Revisione: ${esc(fmtDate(m.scadenza_revisione) || 'non impostata')} · ${esc(r.label)}</div>`}
+    <div class="mc-rev"><span class="dot ${dot}"></span> Revisione: ${esc(fmtDate(m.scadenza_revisione) || 'non impostata')} · ${esc(r.label)}</div>
   </div>`);
   card.addEventListener('click', () => ctx.go(`#/mezzi/${m.id}`));
   return card;
@@ -175,7 +170,7 @@ async function kmTab(panel, m, ctx) {
 async function kmTabReload(panel, m, ctx) { clear(panel); await kmTab(panel, m, ctx); }
 
 // ============ FORM MEZZO ============
-export function mezzoForm(m, ctx, onSaved) {
+export function mezzoForm(m, ctx, onSaved, opts = {}) {
   const isNew = !m;
   const data = m ? { ...m } : {};
   const body = el('<form id="mf"></form>');
@@ -201,7 +196,7 @@ export function mezzoForm(m, ctx, onSaved) {
     const rec = m ? { ...m } : {};
     for (const [k, v] of fd.entries()) rec[k] = v === '' ? null : v;
     if (!rec.identificativo) { toast('Identificativo obbligatorio'); return; }
-    if (isNew) rec.attivo = true;
+    if (isNew) rec.attivo = opts.defaultAttivo !== undefined ? opts.defaultAttivo : true;
     try { const saved = await mezziStore.save(rec); close(); toast('Mezzo salvato'); onSaved && onSaved(saved); }
     catch (e) { toast('Errore: ' + e.message); }
   };

@@ -5,6 +5,7 @@ import { renderDashboard } from './views/dashboard.js';
 import { renderMezziList, renderMezzoDetail } from './views/mezzi.js';
 import { renderManutenzioni } from './views/manutenzioni.js';
 import { renderAnalisi } from './views/analisi.js';
+import { renderDismessi } from './views/dismessi.js';
 
 const app = document.getElementById('app');
 let currentUser = null;
@@ -14,6 +15,7 @@ const NAV = [
   { id: 'mezzi', icon: '🚐', label: 'Mezzi' },
   { id: 'manutenzioni', icon: '🧰', label: 'Manutenzioni' },
   { id: 'analisi', icon: '📈', label: 'Analisi costi' },
+  { id: 'dismessi', icon: '🗄️', label: 'Demoliti/Trasferiti' },
 ];
 
 async function boot() {
@@ -86,6 +88,7 @@ async function route() {
     else if (section === 'mezzi') await renderMezziList(view, ctx);
     else if (section === 'manutenzioni') await renderManutenzioni(view, ctx);
     else if (section === 'analisi') await renderAnalisi(view, ctx);
+    else if (section === 'dismessi') await renderDismessi(view, ctx);
     else await renderDashboard(view, ctx);
   } catch (e) {
     clear(view);
