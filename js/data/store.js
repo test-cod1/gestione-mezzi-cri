@@ -108,11 +108,12 @@ export const auth = {
 // ---------------------------------------------------------------
 export const mezzi = {
   async list() {
-    if (MODE === 'local') return (await idbAll('mezzi')).sort(byPlate);
+    if (MODE === 'local') return (await idbAll('mezzi')).sort(bySelettiva);
     const sb = await sbClient();
-    const { data, error } = await sb.from('mezzi').select('*').order('identificativo');
+    const { data, error } = await sb.from('mezzi').select('*');
     if (error) throw error;
-    return data;
+    // ordinamento lato client: la selettiva è testo in DB ma va ordinata come numero
+    return data.sort(bySelettiva);
   },
   async get(id) {
     if (MODE === 'local') return idbGet('mezzi', id);
@@ -232,6 +233,20 @@ async function sbProfile(sb, userId) {
   return data;
 }
 
-function byPlate(a, b) { return String(a.identificativo || '').localeCompare(String(b.identificativo || '')); }
+// Ordina i mezzi per numero di selettiva crescente (02, 06, 07… 41, 43, 45).
+// Le selettive non numeriche vengono dopo, i mezzi senza selettiva per ultimi.
+function bySelettiva(a, b) {
+  const norm = v => {
+    const s = (v === null || v === undefined) ? '' : String(v).trim();
+    if (s === '') return { rank: 2, num: 0, txt: '' };
+    if (/^\d+$/.test(s)) return { rank: 0, num: parseInt(s, 10), txt: '' };
+    return { rank: 1, num: 0, txt: s.toLowerCase() };
+  };
+  const A = norm(a.selettiva_cri), B = norm(b.selettiva_cri);
+  if (A.rank !== B.rank) return A.rank - B.rank;
+  if (A.rank === 0) return A.num - B.num;
+  if (A.rank === 1) return A.txt.localeCompare(B.txt);
+  return String(a.identificativo || '').localeCompare(String(b.identificativo || ''));
+}
 
 export { MODE };

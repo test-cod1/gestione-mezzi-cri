@@ -46,7 +46,7 @@ export function fmtSelettiva(v) {
 export function badgeSelettiva(mezzo, size = '') {
   const v = fmtSelettiva(mezzo.selettiva_cri);
   if (!v) return '';
-  return `<span class="sel-badge ${size}"><span class="lbl">Sel</span>${esc(v)}</span>`;
+  return `<span class="sel-badge ${size}" title="Selettiva CRI">${esc(v)}</span>`;
 }
 
 // ---------- Stato revisione ----------
