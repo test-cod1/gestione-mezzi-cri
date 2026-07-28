@@ -49,7 +49,7 @@ export async function renderDashboard(view, ctx) {
       const cls = r.level === 'warn' ? 'warn' : 'danger';
       const dot = r.level === 'warn' ? 'warn' : 'danger';
       const tr = el(`<tr style="cursor:pointer">
-        <td><b>${esc(m.identificativo || '—')}</b></td>
+        <td><b>${esc(m.identificativo || '—')}</b>${m.selettiva_cri ? ` <span class="chip">Sel. ${esc(m.selettiva_cri)}</span>` : ''}</td>
         <td>${esc(m.tipo_mezzo || '')}</td>
         <td>${esc(m.parco || '')}</td>
         <td>${fmtDate(m.ultima_revisione) || '—'}</td>

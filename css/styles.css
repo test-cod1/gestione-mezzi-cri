@@ -101,7 +101,15 @@ select{cursor:pointer}
 
 /* ---------- Detail ---------- */
 .detail-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.big-plate-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .detail-head .big-plate{font-size:30px;font-weight:800;letter-spacing:.02em}
+.big-plate-sel{font-size:30px;font-weight:800;letter-spacing:.02em;color:var(--cri-red-dark)}
+.big-plate-sel .lbl{font-size:15px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+
+/* ---------- Plate + selettiva (mezzo card) ---------- */
+.plate-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plate-sel{font-size:17px;font-weight:800;letter-spacing:.02em;color:var(--cri-red-dark)}
+.plate-sel .lbl{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.03em;margin-right:3px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
 .tabs button{border:none;background:none;padding:11px 15px;font-size:14.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
 .tabs button.active{color:var(--cri-red-dark);border-color:var(--cri-red)}

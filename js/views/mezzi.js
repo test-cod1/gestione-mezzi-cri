@@ -54,9 +54,14 @@ function mezzoCard(m, ctx) {
   const dot = { ok: 'ok', warn: 'warn', danger: 'danger', scaduta: 'danger', none: 'muted' }[r.level];
   const card = el(`<div class="mezzo-card">
     <div class="mc-top">
-      <div><div class="plate">${esc(m.identificativo || '—')}</div>
-        <div class="sub">${esc([m.marca, m.modello].filter(Boolean).join(' ')) || '—'}</div></div>
-      <span class="chip red">${esc(m.selettiva_cri || m.uso || '')}</span>
+      <div>
+        <div class="plate-row">
+          <span class="plate">${esc(m.identificativo || '—')}</span>
+          ${m.selettiva_cri ? `<span class="plate-sel"><span class="lbl">Sel.</span>${esc(m.selettiva_cri)}</span>` : ''}
+        </div>
+        <div class="sub">${esc([m.marca, m.modello].filter(Boolean).join(' ')) || '—'}</div>
+      </div>
+      ${m.uso ? `<span class="chip red">${esc(m.uso)}</span>` : ''}
     </div>
     <div class="mc-body">
       ${m.tipo_mezzo ? `<span class="chip">${esc(m.tipo_mezzo)}</span>` : ''}
@@ -78,7 +83,10 @@ export async function renderMezzoDetail(view, id, ctx) {
     <a class="btn ghost sm" href="#/mezzi" style="margin-bottom:12px">← Tutti i mezzi</a>
     <div class="detail-head">
       <div>
-        <div class="big-plate">${esc(m.identificativo || '—')}</div>
+        <div class="big-plate-row">
+          <div class="big-plate">${esc(m.identificativo || '—')}</div>
+          ${m.selettiva_cri ? `<div class="big-plate-sel"><span class="lbl">Selettiva</span>${esc(m.selettiva_cri)}</div>` : ''}
+        </div>
         <div class="muted">${esc([m.marca, m.modello].filter(Boolean).join(' '))} ${m.tipo_mezzo ? '· ' + esc(m.tipo_mezzo) : ''}</div>
         <div style="margin-top:8px">${chipRevisione(m)} ${m.stato ? `<span class="chip">${esc(m.stato)}</span>` : ''}</div>
       </div>
